@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-235221-EC59-MaximumAffineProjectiveTwoSidonSetOverFieldOfOrderThirteen",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $A\\subseteq\\mathbb{F}_{13}$. Call $A$ a projective $2$-Sidon set if, for every projective coefficient class $[a:b:c]\\in\\mathrm{PG}(2,13)$ with $b^2-ac\\ne 0$, the equation $$auv+b(u+v)+c=0$$ has at most two unordered solutions $\\{u,v\\}\\subseteq A$ with $u\\ne v$. Prove that some such set has size $5$ and that every such set has size at most $5$.",
+          "title": "Maximum size of an affine projective two-Sidon set over the field of order thirteen",
+          "value": "Determines the exact maximum at field order thirteen and Sidon parameter two. It gives an attaining affine set and excludes all larger sets under the projective secant concurrency constraint."
+        },
+        "zh": {
+          "statement": "设 $A\\subseteq\\mathbb{F}_{13}$。若对每个满足 $b^2-ac\\ne 0$ 的射影系数类 $[a:b:c]\\in\\mathrm{PG}(2,13)$，方程 $$auv+b(u+v)+c=0$$ 至多有两组满足 $\\{u,v\\}\\subseteq A$ 且 $u\\ne v$ 的无序解，则称 $A$ 为射影 $2$-Sidon 集。证明存在一个基数为 $5$ 的此类集合，且每个此类集合的基数都至多为 $5$。",
+          "title": "十三元有限域上仿射射影二阶 Sidon 集的最大基数",
+          "value": "确定十三元域中 Sidon 参数为二时的精确最大基数，给出达到上界的仿射集合，并排除满足所述割线共点限制的更大集合。"
+        }
+      },
+      "source": {
+        "authors": [
+          "The Trureturing project"
+        ],
+        "locator": "Order-thirteen projective Sidon dossier, Problem and Gap paragraphs, and the final theorem of the corresponding Lean source.",
+        "path": "README.md",
+        "prior_credit": "Zoltán Lóránt Nagy and Zsuzsa Weiner posed the general maximization problem in Section Six, Problem Six dot Four of Extremal secant size distributions in projective planes. The Trureturing project scoped the affine order-thirteen case with Sidon parameter two and proved its exact maximum.",
+        "revision": "138fdbb290e75dc6da3743f27fa2c4053f5fdf9e",
+        "sha256": "5872becc8bfb1376c86b9793db52b1e1224c3223b9c6ee7635a0854e9aa1ae41"
+      },
+      "state": "preparing",
+      "target_digest": "0efd4a13bb6cd4e1928b0f3242ab5e3e21b25ffd7273b985b080b71f8bc9ecf6"
+    }
+  }
 }
