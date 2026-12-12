@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A\\subseteq\\mathbb{F}_{13}$.",
+      "id": "affine-domain",
+      "lean_fragment": "let IsProjectiveTwoSidon : Finset (ZMod 13) → Prop := fun A =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every projective coefficient class $[a:b:c]\\in\\mathrm{PG}(2,13)$ with $b^2-ac\\ne 0$",
+      "id": "admissible-classes",
+      "lean_fragment": "∀ a b c : ZMod 13, b ^ 2 - a * c ≠ 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each coefficient class has representatives $(a,b,c)$ differing by multiplication by a nonzero field element $\\lambda$. Scaling multiplies the discriminant by $\\lambda^2$ and the left-hand side by $\\lambda$, so admissibility and the unordered solution pairs depend only on the class.",
+      "id": "representative-invariance",
+      "lean_fragment": "∀ a b c : ZMod 13, b ^ 2 - a * c ≠ 0 →\n        ((A.powersetCard 2).filter (fun pair =>\n          ∃ u v : ZMod 13,\n            u ≠ v ∧ pair = {u, v} ∧ a * u * v + b * (u + v) + c = 0)).card ≤ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the equation $$auv+b(u+v)+c=0$$ has at most two unordered solutions $\\{u,v\\}\\subseteq A$ with $u\\ne v$",
+      "id": "unordered-solutions",
+      "lean_fragment": "((A.powersetCard 2).filter (fun pair =>\n          ∃ u v : ZMod 13,\n            u ≠ v ∧ pair = {u, v} ∧ a * u * v + b * (u + v) + c = 0)).card ≤ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that some such set has size $5$",
+      "id": "attainment",
+      "lean_fragment": "∃ A : Finset (ZMod 13),\n      A.card = 5 ∧ IsProjectiveTwoSidon A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and that every such set has size at most $5$.",
+      "id": "universal-upper-bound",
+      "lean_fragment": "∀ B : Finset (ZMod 13), IsProjectiveTwoSidon B → B.card ≤ 5",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-138fdbb290e75dc6da3743f27fa2c4053f5fdf9e",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the exact maximum of five using a qualifying five-element witness and an upper bound that holds for every qualifying subset. Its finsets count unordered pairs of distinct field elements.",
+      "credit": "Zoltán Lóránt Nagy and Zsuzsa Weiner posed the general maximization problem in their paper on extremal secant size distributions. The pinned Trureturing dossier explicitly scopes the order-thirteen instance with Sidon parameter two. The Trureturing project supplies the fixed formal classification.",
+      "motivation": "The paper connects the projective Sidon condition to secants of points on an affine conic. The order-thirteen instance asks how many affine field elements can be chosen with at most two unordered solution pairs for each admissible coefficient class.",
+      "statement": "Let $A\\subseteq\\mathbb{F}_{13}$. Call $A$ a projective $2$-Sidon set if, for every projective coefficient class $[a:b:c]\\in\\mathrm{PG}(2,13)$ with $b^2-ac\\ne 0$, the equation $$auv+b(u+v)+c=0$$ has at most two unordered solutions $\\{u,v\\}\\subseteq A$ with $u\\ne v$. Prove that some such set has size $5$ and that every such set has size at most $5$.",
+      "title": "Maximum size of an affine projective two-Sidon set over the field of order thirteen"
+    },
+    "zh": {
+      "contribution": "Lean 命题用一个恰有五个元素的合格集合及适用于所有合格集合的基数上界，刻画最大基数为五。无序解对用由两个不同域元素组成的有限子集计数。",
+      "credit": "Zoltán Lóránt Nagy 和 Zsuzsa Weiner 在射影平面割线大小分布论文中提出一般极值问题。固定的 Trureturing 档案明确列出十三元域且 Sidon 参数为二的子问。对应的固定形式化分类由 Trureturing 项目给出。",
+      "motivation": "原论文把射影 Sidon 条件与仿射圆锥曲线上的割线共点限制联系起来。本子问固定十三元域，求每个可容许射影系数类至多有两对无序解时，仿射集合可达到的最大基数。",
+      "statement": "设 $A\\subseteq\\mathbb{F}_{13}$。若对每个满足 $b^2-ac\\ne 0$ 的射影系数类 $[a:b:c]\\in\\mathrm{PG}(2,13)$，方程 $$auv+b(u+v)+c=0$$ 至多有两组满足 $\\{u,v\\}\\subseteq A$ 且 $u\\ne v$ 的无序解，则称 $A$ 为射影 $2$-Sidon 集。证明存在一个基数为 $5$ 的此类集合，且每个此类集合的基数都至多为 $5$。",
+      "title": "十三元有限域上仿射射影二阶 Sidon 集的最大基数"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-235221-EC59-MaximumAffineProjectiveTwoSidonSetOverFieldOfOrderThirteen",
+  "review_scope": {
+    "boundary_cases": "The all-zero triple and the zero-discriminant classes are excluded. Triples with a zero first coefficient and nonzero second coefficient remain included. Small subsets produce the appropriate empty or small family of unordered pairs.",
+    "correspondence": {
+      "conclusion": "Some qualifying subset has exactly five elements, and any qualifying subset has cardinality at most five.",
+      "correspondence": "The discriminant and left-hand side are homogeneous of degree two and one in the coefficients, respectively. Nonzero rescaling preserves both zero tests. Counting the two-element subsets counts unordered solution pairs.",
+      "definitions": "An affine subset is a finset of residues modulo thirteen. The predicate tests every coefficient triple with nonzero discriminant and counts two-element subsets satisfying the symmetric equation.",
+      "hypotheses": "The field order and Sidon parameter are fixed in the domain and in the pair bound. The nonzero discriminant qualifies a coefficient triple. Endpoints belong to the chosen affine subset and are distinct.",
+      "reviewer": "site-review-Ewo6uRITdi_SyIGYHuhIX8hF2kM0ooNImkrQWFpSnkI",
+      "scope": "The proposition answers the order-thirteen affine instance with Sidon parameter two. The general maximization over other fields and parameters lies outside this exact statement.",
+      "source_statement": "Problem Six dot Four states the general maximization question. The fixed order-thirteen dossier defines the affine specialization in its Problem paragraph and expressly asks for the maximum and its attainment in its Gap paragraph."
+    },
+    "dependencies": "The frozen target imports Mathlib. The correspondence uses standard finite sets, modular arithmetic in a prime field and the homogeneity of the displayed conditions. The fixed formal result supports the subsequent proof submission.",
+    "domains": "All subsets of the affine field correspond to finsets over the residues modulo thirteen. Projective coefficient classes are represented by admissible triples over that same field.",
+    "nonvacuity": "Admissible coefficients exist and the order-thirteen field contains distinct endpoints. The explicit five-residue witness from the pinned theorem attains the bound under the full projective predicate.",
+    "preparer": "site-publication-138fdbb290e75dc6da3743f27fa2c4053f5fdf9e",
+    "reviewer": "site-review-Ewo6uRITdi_SyIGYHuhIX8hF2kM0ooNImkrQWFpSnkI",
+    "source_sha256": "5872becc8bfb1376c86b9793db52b1e1224c3223b9c6ee7635a0854e9aa1ae41",
+    "target_digest": "0efd4a13bb6cd4e1928b0f3242ab5e3e21b25ffd7273b985b080b71f8bc9ecf6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "The Trureturing project"
+    ],
+    "locator": "Order-thirteen projective Sidon dossier, Problem and Gap paragraphs, and the final theorem of the corresponding Lean source.",
+    "path": "README.md",
+    "prior_credit": "Zoltán Lóránt Nagy and Zsuzsa Weiner posed the general maximization problem in Section Six, Problem Six dot Four of Extremal secant size distributions in projective planes. The Trureturing project scoped the affine order-thirteen case with Sidon parameter two and proved its exact maximum.",
+    "revision": "138fdbb290e75dc6da3743f27fa2c4053f5fdf9e",
+    "sha256": "5872becc8bfb1376c86b9793db52b1e1224c3223b9c6ee7635a0854e9aa1ae41"
+  },
+  "source_digest": "5872becc8bfb1376c86b9793db52b1e1224c3223b9c6ee7635a0854e9aa1ae41",
+  "sources": {
+    "README.md": {
+      "sha256": "5872becc8bfb1376c86b9793db52b1e1224c3223b9c6ee7635a0854e9aa1ae41"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    let IsProjectiveTwoSidon : Finset (ZMod 13) → Prop := fun A =>\n      ∀ a b c : ZMod 13, b ^ 2 - a * c ≠ 0 →\n        ((A.powersetCard 2).filter (fun pair =>\n          ∃ u v : ZMod 13,\n            u ≠ v ∧ pair = {u, v} ∧ a * u * v + b * (u + v) + c = 0)).card ≤ 2\n    ∃ A : Finset (ZMod 13),\n      A.card = 5 ∧ IsProjectiveTwoSidon A ∧\n        ∀ B : Finset (ZMod 13), IsProjectiveTwoSidon B → B.card ≤ 5\n",
+    "state": "preparing",
+    "target_digest": "0efd4a13bb6cd4e1928b0f3242ab5e3e21b25ffd7273b985b080b71f8bc9ecf6"
+  },
+  "target_id": "proposition"
+}
