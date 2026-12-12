@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty set and the full affine field are both within the domain. Qualification is decided by the pair condition.",
+      "clause": "affine-domain",
+      "conclusion": "The extremum ranges over exactly the affine field subsets required by the pinned order-thirteen question.",
+      "definitions": "Finite subsets are represented by finsets over the residues modulo thirteen. Primality gives the required prime field.",
+      "dependencies": "The target imports Mathlib for the field representation and finset operations. The upstream result is used at proof time.",
+      "hypotheses": "The order is fixed by the carrier. The Sidon parameter is fixed by the pair-count inequality in the same predicate.",
+      "nonvacuity": "The carrier has thirteen elements, leaving room for five distinct residues and for subsets that can challenge the bound.",
+      "quantifiers": "The definition is available for every subset of the thirteen-element field, with separate witness and upper-bound quantifiers below.",
+      "scope_and_credit": "The paper poses the finite-field family. The dossier selects order thirteen and the affine subset carrier for this entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The chart with first coefficient zero remains included whenever the second coefficient is nonzero. The zero triple is excluded by the premise.",
+      "clause": "admissible-classes",
+      "conclusion": "For any admissible triple the conclusion is a bound on its own count of qualifying pairs.",
+      "definitions": "The Lean expression subtracts the product of the first and third coefficients from the square of the second coefficient.",
+      "dependencies": "Equivalence to projective classes uses the field law and the scaling identities in the frozen assumptions.",
+      "hypotheses": "Admissibility is a premise for each coefficient triple. It excludes the zero triple and every zero-discriminant representative.",
+      "nonvacuity": "The coefficients zero, one, zero give an admissible triple, so the coefficient test has actual instances.",
+      "quantifiers": "The predicate requires the same bound for every admissible class. Every such class is represented among the universally quantified triples.",
+      "scope_and_credit": "The coefficient test is the specialization of the definition in Nagy and Weiner’s Problem Six dot Four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero multiplier is outside projective equivalence. Vanishing individual coordinates are allowed when the discriminant is nonzero.",
+      "clause": "representative-invariance",
+      "conclusion": "All representatives give the same filtered finsets and therefore the same pair bound. Repeated representatives repeat the bound on the same pairs.",
+      "definitions": "Projective equivalence multiplies all three coefficients by one nonzero scalar. The discriminant is quadratic and the equation is linear in the coefficients.",
+      "dependencies": "Field cancellation and homogeneity justify replacing the quotient by a quantifier over its admissible representatives in this target.",
+      "hypotheses": "The multiplier is nonzero in a field, so its square is nonzero and multiplication by either factor preserves the corresponding zero test.",
+      "nonvacuity": "The triple with second coordinate one and the other two zero has distinct admissible scalar multiples in the field of order thirteen.",
+      "quantifiers": "Choosing any admissible representative ranges over the same set of projective classes because every class has a nonzero representative.",
+      "scope_and_credit": "The scaling explanation supplies the manuscript-to-Lean correspondence for the paper’s projective coefficients in the order-thirteen instance.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Subsets of size below two have an empty pair family. The pair equation is symmetric, so exchanging endpoints preserves a solution.",
+      "clause": "unordered-solutions",
+      "conclusion": "The filtered cardinality is at most two for each admissible triple, with each qualifying pair counted once.",
+      "definitions": "The powerset of size two ensures containment in the candidate set and identifies a pair with its unordered two-element finset.",
+      "dependencies": "Mathlib finset powersets, filters and cardinality implement the finite set count with the standard field operations.",
+      "hypotheses": "The filter requires distinct endpoints and the stated symmetric equation over the field for the current coefficients.",
+      "nonvacuity": "For coefficients zero, one, zero, the residues one and twelve give a valid pair in a subset containing both.",
+      "quantifiers": "Each member of the filtered finset must admit two distinct endpoints satisfying the equation. The cardinality counts members of the filter.",
+      "scope_and_credit": "The equation and unordered distinct-endpoint count follow the definition in the original paper and the fixed dossier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality to five excludes the smaller qualifying subsets from serving as witnesses for the extremum.",
+      "clause": "attainment",
+      "conclusion": "An attaining subset must have cardinality equal to five and meet the pair bound for all admissible coefficient classes.",
+      "definitions": "The witness uses the same projective two-Sidon predicate as the universal upper bound, with cardinality in the natural numbers.",
+      "dependencies": "The source correspondence uses the fixed field and predicate. The proof adapter invokes the witness cardinality and the reverse implication in the formal result.",
+      "hypotheses": "The existential statement has no extra hypotheses. All restrictions on the witness are supplied by the fixed field and the predicate.",
+      "nonvacuity": "The fixed formal result gives the distinct residues zero through four and gives qualification via its cardinality classification.",
+      "quantifiers": "The existential selects one affine subset and requires both exact cardinality five and qualification under the full coefficient condition.",
+      "scope_and_credit": "Attainment is explicitly requested in the dossier’s Gap paragraph. The cited Trureturing theorem supplies the specific witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The non-strict upper bound permits equal cardinality. Subsets of cardinality six or more fall within the universally quantified domain.",
+      "clause": "universal-upper-bound",
+      "conclusion": "Each qualifying subset has cardinality at most five. Together with attainment this identifies the exact maximum.",
+      "definitions": "Qualification of the arbitrary subset uses the same fixed two-Sidon predicate. Its cardinality is a natural number.",
+      "dependencies": "The forward implication of the fixed formal classification is sufficient for the upper bound. Its converse also certifies the chosen witness.",
+      "hypotheses": "The implication assumes that the arbitrary subset qualifies. There is no restriction that it be an initial interval or a normalized subset.",
+      "nonvacuity": "The same statement requires an actual qualifying witness of cardinality five, so the universal implication accompanies a nonvacuous domain of qualifying sets.",
+      "quantifiers": "The quantifier runs over every affine subset of the same field independently of the particular witness chosen for attainment.",
+      "scope_and_credit": "The dossier asks for the exact maximum. A full classification of all small subsets is a stronger result supplied by Trureturing.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3766bba0861430064273eb0f41508727c3a394fa176572efb1de3b85a4ed0032",
+  "repository": "lean4human/L4H-20261211-235221-EC59-MaximumAffineProjectiveTwoSidonSetOverFieldOfOrderThirteen",
+  "reviewer_operation": "site-review-Ewo6uRITdi_SyIGYHuhIX8hF2kM0ooNImkrQWFpSnkI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript supplies the affine field, the admissible projective coefficient classes, the symmetric equation with unordered distinct endpoints, and both clauses of the exact maximum. These match the definition in Nagy and Weiner’s Problem Six dot Four and the scope and requested attainment in the fixed order-thirteen dossier. The scaling identities justify quantifying over triples in Lean. The two extremal clauses retain independent existential and universal quantifiers and use the same qualification predicate.",
+  "source_digest": "5872becc8bfb1376c86b9793db52b1e1224c3223b9c6ee7635a0854e9aa1ae41",
+  "target_id": "proposition"
+}
