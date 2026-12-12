@@ -18,10 +18,23 @@ private abbrev isProjectiveTwoSidon (A : Finset (ZMod 13)) : Prop :=
 
 private theorem qualifyingPairs_eq (A : Finset (ZMod 13)) (a b c : ZMod 13) :
     qualifyingPairs A a b c = ProjectiveSidon.solutionPairs A a b c := by
+  have equation_eq (u v : ZMod 13) :
+      ProjectiveSidon.equation a b c u v = a * u * v + b * (u + v) + c := by
+    unfold ProjectiveSidon.equation <;> ring
   apply Finset.ext
   intro pair
-  simp only [qualifyingPairs, ProjectiveSidon.solutionPairs, ProjectiveSidon.equation,
-    Finset.mem_filter]
+  simp only [qualifyingPairs, Finset.mem_filter, Finset.mem_powersetCard,
+    ProjectiveSidon.mem_solutionPairs, equation_eq]
+  constructor
+  · rintro ⟨⟨hsub, _⟩, u, v, hne, rfl, heq⟩
+    exact ⟨u, v, hsub (by simp), hsub (by simp), hne, rfl, heq⟩
+  · rintro ⟨u, v, hu, hv, hne, rfl, heq⟩
+    refine ⟨⟨?_, Finset.card_pair hne⟩, u, v, hne, rfl, heq⟩
+    intro x hx
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hx
+    rcases hx with rfl | rfl
+    · exact hu
+    · exact hv
 
 private theorem predicateAgreement (A : Finset (ZMod 13)) :
     isProjectiveTwoSidon A ↔ ProjectiveSidon13.IsProjectiveTwoSidon A := by
