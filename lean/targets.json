@@ -24,6 +24,30 @@
           "value": "确定十三元域中 Sidon 参数为二时的精确最大基数，给出达到上界的仿射集合，并排除满足所述割线共点限制的更大集合。"
         }
       },
+      "review": {
+        "boundary_cases": "The all-zero triple and the zero-discriminant classes are excluded. Triples with a zero first coefficient and nonzero second coefficient remain included. Small subsets produce the appropriate empty or small family of unordered pairs.",
+        "correspondence": {
+          "conclusion": "Some qualifying subset has exactly five elements, and any qualifying subset has cardinality at most five.",
+          "correspondence": "The discriminant and left-hand side are homogeneous of degree two and one in the coefficients, respectively. Nonzero rescaling preserves both zero tests. Counting the two-element subsets counts unordered solution pairs.",
+          "definitions": "An affine subset is a finset of residues modulo thirteen. The predicate tests every coefficient triple with nonzero discriminant and counts two-element subsets satisfying the symmetric equation.",
+          "hypotheses": "The field order and Sidon parameter are fixed in the domain and in the pair bound. The nonzero discriminant qualifies a coefficient triple. Endpoints belong to the chosen affine subset and are distinct.",
+          "reviewer": "site-review-Ewo6uRITdi_SyIGYHuhIX8hF2kM0ooNImkrQWFpSnkI",
+          "scope": "The proposition answers the order-thirteen affine instance with Sidon parameter two. The general maximization over other fields and parameters lies outside this exact statement.",
+          "source_statement": "Problem Six dot Four states the general maximization question. The fixed order-thirteen dossier defines the affine specialization in its Problem paragraph and expressly asks for the maximum and its attainment in its Gap paragraph."
+        },
+        "dependencies": "The frozen target imports Mathlib. The correspondence uses standard finite sets, modular arithmetic in a prime field and the homogeneity of the displayed conditions. The fixed formal result supports the subsequent proof submission.",
+        "domains": "All subsets of the affine field correspond to finsets over the residues modulo thirteen. Projective coefficient classes are represented by admissible triples over that same field.",
+        "evidence": {
+          "audit_sha256": "7c0adadc9d29f9ede584e8689ee62c0fc39b95bebbd973255b11e97d3ab6eb5e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3766bba0861430064273eb0f41508727c3a394fa176572efb1de3b85a4ed0032"
+        },
+        "nonvacuity": "Admissible coefficients exist and the order-thirteen field contains distinct endpoints. The explicit five-residue witness from the pinned theorem attains the bound under the full projective predicate.",
+        "preparer": "site-publication-138fdbb290e75dc6da3743f27fa2c4053f5fdf9e",
+        "reviewer": "site-review-Ewo6uRITdi_SyIGYHuhIX8hF2kM0ooNImkrQWFpSnkI",
+        "source_sha256": "5872becc8bfb1376c86b9793db52b1e1224c3223b9c6ee7635a0854e9aa1ae41",
+        "target_digest": "0efd4a13bb6cd4e1928b0f3242ab5e3e21b25ffd7273b985b080b71f8bc9ecf6"
+      },
       "source": {
         "authors": [
           "The Trureturing project"
@@ -34,7 +58,7 @@
         "revision": "138fdbb290e75dc6da3743f27fa2c4053f5fdf9e",
         "sha256": "5872becc8bfb1376c86b9793db52b1e1224c3223b9c6ee7635a0854e9aa1ae41"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0efd4a13bb6cd4e1928b0f3242ab5e3e21b25ffd7273b985b080b71f8bc9ecf6"
     }
   }
